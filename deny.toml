@@ -1,0 +1,17 @@
+# Supply-chain policy for cargo-deny (https://embarkstudios.github.io/cargo-deny/)
+
+[advisories]
+# Denies known vulnerabilities and yanked crates by default in cargo-deny >= 0.16.
+ignore = [
+    { crate = "field-offset@0.3.6", reason = "Transitive dependency of slint 1.14.1 via const-field-offset 0.1.5; remove after upgrading slint" },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
