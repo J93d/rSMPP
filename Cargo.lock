@@ -3578,7 +3578,6 @@ dependencies = [
  "slint",
  "slint-build",
  "smpp-codec",
- "thiserror 1.0.69",
  "tokio",
  "tokio-rustls",
  "winres",
