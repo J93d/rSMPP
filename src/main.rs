@@ -157,6 +157,11 @@ async fn main() -> Result<(), slint::PlatformError> {
 
     let res = ui.run();
 
+    // Drop all Cmd senders (including those captured by UI callbacks) so
+    // run_main_loop exits cleanly instead of deadlocking on logic_handle.await.
+    drop(tx_cmd);
+    drop(ui);
+
     // FINDING-06: Await logic handle to monitor for panics
     if let Err(e) = logic_handle.await {
         eprintln!("Logic loop task panicked: {}", e);

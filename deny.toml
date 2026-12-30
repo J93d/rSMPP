@@ -2,9 +2,7 @@
 
 [advisories]
 # Denies known vulnerabilities and yanked crates by default in cargo-deny >= 0.16.
-ignore = [
-    { crate = "field-offset@0.3.6", reason = "Transitive dependency of slint 1.14.1 via const-field-offset 0.1.5; remove after upgrading slint" },
-]
+ignore = []
 
 [bans]
 multiple-versions = "warn"

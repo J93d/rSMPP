@@ -752,4 +752,15 @@ pub async fn run_main_loop(
             }
         }
     }
+
+    // Ensure any active connection tasks stop when the command channel closes.
+    if let Some(tx) = tx_writer.take() {
+        let _ = tx.try_send(WriterCmd::Close);
+    }
+    if let Some(handle) = writer_task.take() {
+        handle.abort();
+    }
+    if let Some(handle) = reader_task.take() {
+        handle.abort();
+    }
 }

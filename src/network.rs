@@ -54,7 +54,7 @@ impl NetworkConnector for RealNetworkConnector {
                 webpki_roots::TLS_SERVER_ROOTS.iter().cloned()
             );
             let config = ClientConfig::builder_with_provider(Arc::new(
-                tokio_rustls::rustls::crypto::ring::default_provider(),
+                tokio_rustls::rustls::crypto::aws_lc_rs::default_provider(),
             ))
             .with_protocol_versions(&[
                 &tokio_rustls::rustls::version::TLS12,
@@ -68,7 +68,7 @@ impl NetworkConnector for RealNetworkConnector {
             // CURRENT INSECURE TLS IMPLEMENTATION
             let root_store = RootCertStore::empty();
             let mut config = ClientConfig::builder_with_provider(Arc::new(
-                tokio_rustls::rustls::crypto::ring::default_provider(),
+                tokio_rustls::rustls::crypto::aws_lc_rs::default_provider(),
             ))
             .with_protocol_versions(&[
                 &tokio_rustls::rustls::version::TLS12,
@@ -139,7 +139,7 @@ impl ServerCertVerifier for DangerousVerifier {
     }
 
     fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
-        tokio_rustls::rustls::crypto::ring::default_provider()
+        tokio_rustls::rustls::crypto::aws_lc_rs::default_provider()
             .signature_verification_algorithms
             .supported_schemes()
     }

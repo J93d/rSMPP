@@ -7,7 +7,7 @@ edition = "2024"
 slint = { version = "1.9", features = ["renderer-winit-skia"] }
 tokio = { version = "1", features = ["full"] }
 rand = "0.8"
-tokio-rustls = { version = "0.26", default-features = false, features = ["logging", "tls12", "ring"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["logging", "tls12", "aws-lc-rs"] }
 smpp-codec = "0.2.1"
 async-trait = "0.1.89"
 
